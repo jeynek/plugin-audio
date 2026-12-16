@@ -1,5 +1,6 @@
-# Base image updated by Renovate, update versionCompatibility on Alpine base bump
-FROM ghcr.io/home-assistant/base:3.24-2026.11.1@sha256:5021aac8a4b7f2a1397e23a9749dfe9f736463ffa471df6b200216c68d530fe6
+# armv7 fork: jeynek armv7 base (single-arch arm/v7)
+ARG BASE_IMAGE=ghcr.io/jeynek/armv7-base:3.24
+FROM ${BASE_IMAGE}
 
 SHELL ["/bin/ash", "-o", "pipefail", "-c"]
 
@@ -15,6 +16,7 @@ RUN \
     && apk add --no-cache \
         eudev \
         eudev-libs \
+        jemalloc \
         libintl \
         libltdl \
         alsa-utils \
@@ -31,6 +33,8 @@ RUN \
         fftw \
         soxr \
         sbc \
+    && mkdir -p /usr/local/lib \
+    && ln -sf /usr/lib/libjemalloc.so.2 /usr/local/lib/libjemalloc.so.2 \
     && apk add --no-cache --virtual .build-deps \
         meson \
         build-base \
